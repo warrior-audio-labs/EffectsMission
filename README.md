@@ -1,10 +1,32 @@
 # Effects Mission
 
-<!-- OWNER DESCRIPTION TEXT GOES HERE (with space below it for the effects
-     list, which the agent inserts - SGS pattern). Everything below the
-     list is written by the agent. -->
+Effects mission:
 
-_Placeholder — module description and effects list to be inserted here._
+About the plug-in:
+
+This is Effects Mission. A multi effect plugin for VCV Rack. It was inspired by very unique DSP effects I've come across over the years. I thought it would be a good idea to have the same capabilities in a module, and this is my attempt at that very thing. There are lots of effects in the module and they are listed in the section below. The plugin is 100% compatible with rack access. and should be 100% usable by those blind users using screen readers. It was vibe coded with AI, Open code specifically. I am not a software developer, and I do not claim to be. For any users, feel free to enjoy the product and submit any bug reports or errors if you find them. For any developers, if you feel that you can meaningfully make a successful contribution to this project, then please feel free to submit the contribution for review.
+
+Effects list with descriptions.
+
+- **EffectsMission** — Accessible stereo multi-effects processor with three assignable effect slots, Serial/Parallel/single routing, stepped Type CV, Crossfire-style Mix/Edit CVs, tempo clock sync, and master protection for RackAccess.
+- **Effects Mission Chorus/Flanger** — Chorus/Flanger effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.
+- **Effects Mission Phaser** — Phaser effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.
+- **Effects Mission Ring Modulator** — Ring Modulator effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.
+- **Effects Mission Compressor** — Compressor effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.
+- **Effects Mission Decimator** — Decimator effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.
+- **Effects Mission EQ** — EQ effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.
+- **Effects Mission Low Pass Filter** — Low Pass Filter effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.
+- **Effects Mission High Pass Filter** — High Pass Filter effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.
+- **Effects Mission Reverb** — Reverb effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.
+- **Effects Mission Modulation Delay** — Modulation Delay effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.
+- **Effects Mission Grain Shifter** — Grain Shifter effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.
+- **Effects Mission Talking Modulator** — Talking Modulator effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.
+- **Effects Mission Pitch Shifter** — Pitch Shifter effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.
+- **Effects Mission Distortion** — Distortion effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.
+- **Effects Mission BPM Sync Delay** — BPM Sync Delay effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.
+- **Effects Mission Short Delay** — Short Delay effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.
+- **Effects Mission Stutter** — Stutter effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.
+- **Effects Mission Reverse** — Reverse effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.
 
 An accessible multi-effects processor for VCV Rack 2, with 18 matching
 single-effect modules in the same plugin package, built with RackAccess
