@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="380" viewBox="0 0 180 380">
+  <rect width="180" height="380" fill="#1b2026"/>
+  <rect x="2" y="2" width="176" height="376" fill="none" stroke="#5a6a76" stroke-width="1"/>
+  <text x="90" y="18" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#f0f4f8" text-anchor="middle">Reverb</text>
+  <text x="45" y="30" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">Left in</text>
+  <text x="135" y="30" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">Right in</text>
+  <text x="28" y="76" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">Mix</text>
+  <text x="72" y="76" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">CV</text>
+  <text x="28" y="132" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">Time</text>
+  <text x="72" y="132" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">CV</text>
+  <text x="28" y="188" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">Level</text>
+  <text x="72" y="188" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">CV</text>
+  <text x="90" y="300" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#dfe9f0" text-anchor="middle">Outputs</text>
+  <text x="90" y="372" font-family="Arial, sans-serif" font-size="7" fill="#8fa5b3" text-anchor="middle">Effects Mission</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="700" viewBox="0 0 480 700">
+  <rect width="480" height="700" fill="#1b2026"/>
+  <rect x="2" y="2" width="476" height="696" fill="none" stroke="#5a6a76" stroke-width="1"/>
+  <text x="240" y="18" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#f0f4f8" text-anchor="middle">Effects Mission</text>
+
+  <text x="50" y="30" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">Left in</text>
+  <text x="110" y="30" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">Right in</text>
+  <text x="190" y="30" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">Routing</text>
+
+  <text x="240" y="122" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#dfe9f0" text-anchor="middle">FX 1</text>
+  <text x="240" y="302" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#dfe9f0" text-anchor="middle">FX 2</text>
+  <text x="240" y="482" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#dfe9f0" text-anchor="middle">FX 3</text>
+
+  <text x="40" y="74" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">BPM</text>
+  <text x="120" y="74" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">Tempo clock</text>
+  <text x="200" y="74" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">Division</text>
+  <text x="280" y="74" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">Master level</text>
+  <text x="360" y="74" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">Mute</text>
+  <text x="440" y="74" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">Protection</text>
+
+  <text x="240" y="662" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#dfe9f0" text-anchor="middle">Outputs</text>
+</svg>

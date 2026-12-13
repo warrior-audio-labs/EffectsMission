@@ -1,0 +1,169 @@
+{
+  "slug": "EffectsMission",
+  "name": "Effects Mission",
+  "version": "1.0.0",
+  "license": "GPL-3.0-or-later",
+  "brand": "Warrior Audio Labs",
+  "author": "Warrior Audio Labs",
+  "authorEmail": "",
+  "authorUrl": "https://github.com/warrior-audio-labs",
+  "pluginUrl": "https://github.com/warrior-audio-labs/EffectsMission",
+  "manualUrl": "https://github.com/warrior-audio-labs/EffectsMission",
+  "sourceUrl": "https://github.com/warrior-audio-labs/EffectsMission",
+  "donateUrl": "",
+  "changelogUrl": "",
+  "modules": [
+    {
+      "slug": "EffectsMission",
+      "name": "EffectsMission",
+      "description": "Accessible stereo multi-effects processor with three assignable effect slots, Serial/Parallel/single routing, stepped Type CV, Crossfire-style Mix/Edit CVs, tempo clock sync, and master protection for RackAccess.",
+      "tags": [
+        "Effect"
+      ]
+    },
+    {
+      "slug": "ChorusFlanger",
+      "name": "Effects Mission Chorus/Flanger",
+      "description": "Chorus/Flanger effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.",
+      "tags": [
+        "Effect"
+      ]
+    },
+    {
+      "slug": "Phaser",
+      "name": "Effects Mission Phaser",
+      "description": "Phaser effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.",
+      "tags": [
+        "Effect"
+      ]
+    },
+    {
+      "slug": "RingModulator",
+      "name": "Effects Mission Ring Modulator",
+      "description": "Ring Modulator effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.",
+      "tags": [
+        "Effect"
+      ]
+    },
+    {
+      "slug": "Compressor",
+      "name": "Effects Mission Compressor",
+      "description": "Compressor effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.",
+      "tags": [
+        "Effect"
+      ]
+    },
+    {
+      "slug": "Decimator",
+      "name": "Effects Mission Decimator",
+      "description": "Decimator effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.",
+      "tags": [
+        "Effect"
+      ]
+    },
+    {
+      "slug": "EQ",
+      "name": "Effects Mission EQ",
+      "description": "EQ effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.",
+      "tags": [
+        "Effect"
+      ]
+    },
+    {
+      "slug": "LowPassFilter",
+      "name": "Effects Mission Low Pass Filter",
+      "description": "Low Pass Filter effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.",
+      "tags": [
+        "Effect"
+      ]
+    },
+    {
+      "slug": "HighPassFilter",
+      "name": "Effects Mission High Pass Filter",
+      "description": "High Pass Filter effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.",
+      "tags": [
+        "Effect"
+      ]
+    },
+    {
+      "slug": "Reverb",
+      "name": "Effects Mission Reverb",
+      "description": "Reverb effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.",
+      "tags": [
+        "Effect"
+      ]
+    },
+    {
+      "slug": "ModulationDelay",
+      "name": "Effects Mission Modulation Delay",
+      "description": "Modulation Delay effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.",
+      "tags": [
+        "Effect"
+      ]
+    },
+    {
+      "slug": "GrainShifter",
+      "name": "Effects Mission Grain Shifter",
+      "description": "Grain Shifter effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.",
+      "tags": [
+        "Effect"
+      ]
+    },
+    {
+      "slug": "TalkingModulator",
+      "name": "Effects Mission Talking Modulator",
+      "description": "Talking Modulator effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.",
+      "tags": [
+        "Effect"
+      ]
+    },
+    {
+      "slug": "PitchShifter",
+      "name": "Effects Mission Pitch Shifter",
+      "description": "Pitch Shifter effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.",
+      "tags": [
+        "Effect"
+      ]
+    },
+    {
+      "slug": "Distortion",
+      "name": "Effects Mission Distortion",
+      "description": "Distortion effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.",
+      "tags": [
+        "Effect"
+      ]
+    },
+    {
+      "slug": "BpmSyncDelay",
+      "name": "Effects Mission BPM Sync Delay",
+      "description": "BPM Sync Delay effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.",
+      "tags": [
+        "Effect"
+      ]
+    },
+    {
+      "slug": "ShortDelay",
+      "name": "Effects Mission Short Delay",
+      "description": "Short Delay effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.",
+      "tags": [
+        "Effect"
+      ]
+    },
+    {
+      "slug": "Stutter",
+      "name": "Effects Mission Stutter",
+      "description": "Stutter effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.",
+      "tags": [
+        "Effect"
+      ]
+    },
+    {
+      "slug": "Reverse",
+      "name": "Effects Mission Reverse",
+      "description": "Reverse effect from Effects Mission, with Mix/Edit CVs and real-unit readouts for RackAccess.",
+      "tags": [
+        "Effect"
+      ]
+    }
+  ]
+}
