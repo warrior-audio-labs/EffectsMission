@@ -20,7 +20,8 @@ struct EffectsMission : Module {
 	static constexpr int MASTER_LEVEL_PARAM = SLOT_PARAMS_BASE + SLOTS * FX_PARAM_COUNT;
 	static constexpr int MASTER_MUTE_PARAM = MASTER_LEVEL_PARAM + 1;
 	static constexpr int MASTER_PROTECTION_PARAM = MASTER_LEVEL_PARAM + 2;
-	static constexpr int PARAMS_LEN = MASTER_LEVEL_PARAM + 3;
+	static constexpr int MASTER_BYPASS_PARAM = MASTER_LEVEL_PARAM + 3;
+	static constexpr int PARAMS_LEN = MASTER_LEVEL_PARAM + 4;
 
 	static constexpr int fxParamId(int s, int p) {
 		return SLOT_PARAMS_BASE + s * FX_PARAM_COUNT + p;
@@ -251,6 +252,7 @@ struct EffectsMission : Module {
 		configParam<FxGainDbParamQuantity>(MASTER_LEVEL_PARAM, -90.f, 90.f, 0.f, "Master Level");
 		configSwitch(MASTER_MUTE_PARAM, 0.f, 1.f, 0.f, "Master Mute", {"Off", "On"});
 		configSwitch(MASTER_PROTECTION_PARAM, 0.f, 1.f, 1.f, "Master Output Protection", {"Off", "On"});
+		configSwitch(MASTER_BYPASS_PARAM, 0.f, 1.f, 0.f, "Bypass", {"Off", "On"});
 		paramQuantities[MASTER_PROTECTION_PARAM]->randomizeEnabled = false;
 
 		configInput(INPUT_LEFT, "Left Input");
@@ -371,6 +373,13 @@ struct EffectsMission : Module {
 
 		float inL = 0.f, inR = 0.f;
 		fxReadStereoInputs(inputs[INPUT_LEFT], inputs[INPUT_RIGHT], inL, inR);
+
+		if (paramVal(MASTER_BYPASS_PARAM) > 0.5f) {
+			// Global dry-through bypass: original unaffected signal passes through.
+			outputs[OUTPUT_LEFT].setVoltage(fxSanitize(inL));
+			outputs[OUTPUT_RIGHT].setVoltage(fxSanitize(inR));
+			return;
+		}
 
 		for (int s = 0; s < SLOTS; s++) {
 			int knobType = fxClampi((int) std::round(paramVal(fxParamId(s, FX_TYPE))), 0, 18);
@@ -495,6 +504,7 @@ struct EffectsMissionWidget : ModuleWidget {
 		addParam(createParamCentered<RoundBlackKnob>(Vec(280.f, 92.f), module, EffectsMission::MASTER_LEVEL_PARAM));
 		addParam(createParamCentered<CKSS>(Vec(360.f, 92.f), module, EffectsMission::MASTER_MUTE_PARAM));
 		addParam(createParamCentered<CKSS>(Vec(440.f, 92.f), module, EffectsMission::MASTER_PROTECTION_PARAM));
+		addParam(createParamCentered<CKSS>(Vec(280.f, 132.f), module, EffectsMission::MASTER_BYPASS_PARAM));
 
 		for (int s = 0; s < EffectsMission::SLOTS; s++) {
 			float typeY = 136.f + s * 180.f;

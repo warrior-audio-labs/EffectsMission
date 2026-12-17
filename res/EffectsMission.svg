@@ -17,6 +17,7 @@
   <text x="280" y="74" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">Master level</text>
   <text x="360" y="74" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">Mute</text>
   <text x="440" y="74" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">Protection</text>
+  <text x="280" y="114" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">Bypass</text>
 
   <text x="240" y="662" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#dfe9f0" text-anchor="middle">Outputs</text>
 </svg>

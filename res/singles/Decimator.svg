@@ -10,6 +10,7 @@
   <text x="72" y="132" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">CV</text>
   <text x="28" y="188" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">Bit Depth</text>
   <text x="72" y="188" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">CV</text>
+  <text x="90" y="276" font-family="Arial, sans-serif" font-size="7" fill="#b9c8d4" text-anchor="middle">Bypass</text>
   <text x="90" y="300" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#dfe9f0" text-anchor="middle">Outputs</text>
   <text x="90" y="372" font-family="Arial, sans-serif" font-size="7" fill="#8fa5b3" text-anchor="middle">Effects Mission</text>
 </svg>

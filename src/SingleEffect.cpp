@@ -24,7 +24,8 @@ struct SingleEffectModuleT : Module {
 	static constexpr int EDIT3_PARAM_ID = 9;
 	static constexpr int BPM_PARAM_ID = EDIT3 ? 10 : 9;
 	static constexpr int DIV_PARAM_ID = EDIT3 ? 11 : 10;
-	static constexpr int PARAMS_LEN_VALUE = EDIT3 ? 12 : (TEMPO ? 11 : 9);
+	static constexpr int BYPASS_PARAM_ID = EDIT3 ? 12 : (TEMPO ? 11 : 9);
+	static constexpr int PARAMS_LEN_VALUE = EDIT3 ? 13 : (TEMPO ? 12 : 10);
 
 	enum InputId {
 		INPUT_LEFT = 0,
@@ -163,6 +164,7 @@ struct SingleEffectModuleT : Module {
 			configSwitch(DIV_PARAM_ID, 0.f, 7.f, 3.f, "Tempo Clock Division", {"Quarter", "8ths", "8th triplet", "16ths", "16th triplet", "32nds", "32nd triplet", "64ths"});
 			paramQuantities[DIV_PARAM_ID]->snapEnabled = true;
 		}
+		configSwitch(BYPASS_PARAM_ID, 0.f, 1.f, 0.f, "Bypass", {"Off", "On"});
 
 		configInput(INPUT_LEFT, "Left Input");
 		configInput(INPUT_RIGHT, "Right Input");
@@ -240,6 +242,13 @@ struct SingleEffectModuleT : Module {
 
 		float inL = 0.f, inR = 0.f;
 		fxReadStereoInputs(inputs[INPUT_LEFT], inputs[INPUT_RIGHT], inL, inR);
+
+		if (paramVal(BYPASS_PARAM_ID) > 0.5f) {
+			// Global dry-through bypass: original unaffected signal passes through.
+			outputs[OUTPUT_LEFT].setVoltage(fxSanitize(inL));
+			outputs[OUTPUT_RIGHT].setVoltage(fxSanitize(inR));
+			return;
+		}
 
 		processor.setTempo(effBpm);
 		processor.setParams(PORT, effE1, effE2, effE3);
@@ -319,6 +328,7 @@ struct SingleEffectWidgetT : ModuleWidget {
 			addParam(createParamCentered<RoundBlackKnob>(Vec(152.f, 260.f), module, Mod::EDIT3_PARAM_ID));
 		}
 
+		addParam(createParamCentered<CKSS>(Vec(90.f, 292.f), module, Mod::BYPASS_PARAM_ID));
 		addOutput(createOutputCentered<PJ301MPort>(Vec(45.f, 316.f), module, Mod::OUTPUT_LEFT));
 		addOutput(createOutputCentered<PJ301MPort>(Vec(135.f, 316.f), module, Mod::OUTPUT_RIGHT));
 	}
