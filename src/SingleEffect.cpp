@@ -321,8 +321,8 @@ struct SingleEffectWidgetT : ModuleWidget {
 
 		if (TEMPO) {
 			addParam(createParamCentered<RoundBlackSnapKnob>(Vec(28.f, 260.f), module, Mod::BPM_PARAM_ID));
-			addInput(createInputCentered<PJ301MPort>(Vec(72.f, 260.f), module, Mod::TEMPO_CLOCK_INPUT_ID));
 			addParam(createParamCentered<RoundBlackSnapKnob>(Vec(112.f, 260.f), module, Mod::DIV_PARAM_ID));
+			addInput(createInputCentered<PJ301MPort>(Vec(72.f, 260.f), module, Mod::TEMPO_CLOCK_INPUT_ID));
 		}
 		if (EDIT3) {
 			addParam(createParamCentered<RoundBlackKnob>(Vec(152.f, 260.f), module, Mod::EDIT3_PARAM_ID));

@@ -492,15 +492,15 @@ struct EffectsMissionWidget : ModuleWidget {
 		addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
 		addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
 
+		// Global input/routing
 		addInput(createInputCentered<PJ301MPort>(Vec(50.f, 44.f), module, EffectsMission::INPUT_LEFT));
 		addInput(createInputCentered<PJ301MPort>(Vec(110.f, 44.f), module, EffectsMission::INPUT_RIGHT));
 		addParam(createParamCentered<RoundBlackSnapKnob>(Vec(190.f, 44.f), module, EffectsMission::ROUTING_PARAM));
 
-		// Tempo + master band (2026-12-12 Chunk 8 redesign: slot columns
-		// restacked as horizontal bands; creation order = panel order)
+		// Tempo + master band (contiguous tab order)
 		addParam(createParamCentered<RoundBlackSnapKnob>(Vec(40.f, 92.f), module, EffectsMission::BPM_PARAM));
-		addInput(createInputCentered<PJ301MPort>(Vec(120.f, 92.f), module, EffectsMission::TEMPO_CLOCK_INPUT));
 		addParam(createParamCentered<RoundBlackSnapKnob>(Vec(200.f, 92.f), module, EffectsMission::TEMPO_CLOCK_DIVISION_PARAM));
+		addInput(createInputCentered<PJ301MPort>(Vec(120.f, 92.f), module, EffectsMission::TEMPO_CLOCK_INPUT));
 		addParam(createParamCentered<RoundBlackKnob>(Vec(280.f, 92.f), module, EffectsMission::MASTER_LEVEL_PARAM));
 		addParam(createParamCentered<CKSS>(Vec(360.f, 92.f), module, EffectsMission::MASTER_MUTE_PARAM));
 		addParam(createParamCentered<CKSS>(Vec(440.f, 92.f), module, EffectsMission::MASTER_PROTECTION_PARAM));
