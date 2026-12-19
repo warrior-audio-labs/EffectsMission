@@ -21,7 +21,20 @@ struct EffectsMission : Module {
 	static constexpr int MASTER_MUTE_PARAM = MASTER_LEVEL_PARAM + 1;
 	static constexpr int MASTER_PROTECTION_PARAM = MASTER_LEVEL_PARAM + 2;
 	static constexpr int MASTER_BYPASS_PARAM = MASTER_LEVEL_PARAM + 3;
-	static constexpr int PARAMS_LEN = MASTER_LEVEL_PARAM + 4;
+	// Focused editor (alias) params - UI uses these; they sync to selected slot's real params.
+	static constexpr int SELECTED_EFFECT_PARAM = MASTER_LEVEL_PARAM + 4;
+	static constexpr int EDITOR_FX_TYPE_PARAM = MASTER_LEVEL_PARAM + 5;
+	static constexpr int EDITOR_FX_MIX_PARAM = MASTER_LEVEL_PARAM + 6;
+	static constexpr int EDITOR_FX_MIX_CV_MODE_PARAM = MASTER_LEVEL_PARAM + 7;
+	static constexpr int EDITOR_FX_MIX_CV_AMOUNT_PARAM = MASTER_LEVEL_PARAM + 8;
+	static constexpr int EDITOR_FX_EDIT1_PARAM = MASTER_LEVEL_PARAM + 9;
+	static constexpr int EDITOR_FX_EDIT1_CV_MODE_PARAM = MASTER_LEVEL_PARAM + 10;
+	static constexpr int EDITOR_FX_EDIT1_CV_AMOUNT_PARAM = MASTER_LEVEL_PARAM + 11;
+	static constexpr int EDITOR_FX_EDIT2_PARAM = MASTER_LEVEL_PARAM + 12;
+	static constexpr int EDITOR_FX_EDIT2_CV_MODE_PARAM = MASTER_LEVEL_PARAM + 13;
+	static constexpr int EDITOR_FX_EDIT2_CV_AMOUNT_PARAM = MASTER_LEVEL_PARAM + 14;
+	static constexpr int EDITOR_FX_EDIT3_PARAM = MASTER_LEVEL_PARAM + 15;
+	static constexpr int PARAMS_LEN = MASTER_LEVEL_PARAM + 16;
 
 	static constexpr int fxParamId(int s, int p) {
 		return SLOT_PARAMS_BASE + s * FX_PARAM_COUNT + p;
@@ -255,6 +268,21 @@ struct EffectsMission : Module {
 		configSwitch(MASTER_BYPASS_PARAM, 0.f, 1.f, 0.f, "Bypass", {"Off", "On"});
 		paramQuantities[MASTER_PROTECTION_PARAM]->randomizeEnabled = false;
 
+		configSwitch(SELECTED_EFFECT_PARAM, 0.f, 2.f, 0.f, "Selected Effect", {"Effect 1", "Effect 2", "Effect 3"});
+		paramQuantities[SELECTED_EFFECT_PARAM]->snapEnabled = true;
+		configParam(EDITOR_FX_TYPE_PARAM, 0.f, 18.f, 0.f, "Selected Effect Type");
+		paramQuantities[EDITOR_FX_TYPE_PARAM]->snapEnabled = true;
+		configParam(EDITOR_FX_MIX_PARAM, 0.f, 1.f, 0.5f, "Selected Effect Mix", "%", 0.f, 100.f);
+		configSwitch(EDITOR_FX_MIX_CV_MODE_PARAM, 0.f, 2.f, 0.f, "Selected Effect Mix CV Mode", {"Off", "Attenuator", "Attenuverter"});
+		configParam(EDITOR_FX_MIX_CV_AMOUNT_PARAM, 0.f, 1.f, 1.f, "Selected Effect Mix CV Amount", "%", 0.f, 100.f);
+		configParam(EDITOR_FX_EDIT1_PARAM, 0.f, 1.f, editDefault, "Selected Effect Edit 1");
+		configSwitch(EDITOR_FX_EDIT1_CV_MODE_PARAM, 0.f, 2.f, 0.f, "Selected Effect Edit 1 CV Mode", {"Off", "Attenuator", "Attenuverter"});
+		configParam(EDITOR_FX_EDIT1_CV_AMOUNT_PARAM, 0.f, 1.f, 1.f, "Selected Effect Edit 1 CV Amount", "%", 0.f, 100.f);
+		configParam(EDITOR_FX_EDIT2_PARAM, 0.f, 1.f, editDefault, "Selected Effect Edit 2");
+		configSwitch(EDITOR_FX_EDIT2_CV_MODE_PARAM, 0.f, 2.f, 0.f, "Selected Effect Edit 2 CV Mode", {"Off", "Attenuator", "Attenuverter"});
+		configParam(EDITOR_FX_EDIT2_CV_AMOUNT_PARAM, 0.f, 1.f, 1.f, "Selected Effect Edit 2 CV Amount", "%", 0.f, 100.f);
+		configParam(EDITOR_FX_EDIT3_PARAM, 0.f, 1.f, 0.5f, "Selected Effect Edit 3");
+
 		configInput(INPUT_LEFT, "Left Input");
 		configInput(INPUT_RIGHT, "Right Input");
 		configInput(TEMPO_CLOCK_INPUT, "Tempo Clock Input");
@@ -275,6 +303,92 @@ struct EffectsMission : Module {
 	float masterGainTarget() {
 		bool muted = paramVal(MASTER_MUTE_PARAM) > 0.5f;
 		return muted ? 0.f : fxDbToLinear(paramVal(MASTER_LEVEL_PARAM));
+	}
+
+	int selectedEffect() {
+		return fxClampi((int) std::round(paramVal(SELECTED_EFFECT_PARAM)), 0, SLOTS - 1);
+	}
+
+	int lastSelectedEffect = -1;
+	float lastEditorVals[11] = {NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN, NAN};
+
+	void loadEditorFromSlot(int s) {
+		s = fxClampi(s, 0, SLOTS - 1);
+		params[EDITOR_FX_TYPE_PARAM].setValue(paramVal(fxParamId(s, FX_TYPE)));
+		params[EDITOR_FX_MIX_PARAM].setValue(paramVal(fxParamId(s, FX_MIX)));
+		params[EDITOR_FX_MIX_CV_MODE_PARAM].setValue(paramVal(fxParamId(s, FX_MIX_CV_MODE)));
+		params[EDITOR_FX_MIX_CV_AMOUNT_PARAM].setValue(paramVal(fxParamId(s, FX_MIX_CV_AMOUNT)));
+		params[EDITOR_FX_EDIT1_PARAM].setValue(paramVal(fxParamId(s, FX_EDIT1)));
+		params[EDITOR_FX_EDIT1_CV_MODE_PARAM].setValue(paramVal(fxParamId(s, FX_EDIT1_CV_MODE)));
+		params[EDITOR_FX_EDIT1_CV_AMOUNT_PARAM].setValue(paramVal(fxParamId(s, FX_EDIT1_CV_AMOUNT)));
+		params[EDITOR_FX_EDIT2_PARAM].setValue(paramVal(fxParamId(s, FX_EDIT2)));
+		params[EDITOR_FX_EDIT2_CV_MODE_PARAM].setValue(paramVal(fxParamId(s, FX_EDIT2_CV_MODE)));
+		params[EDITOR_FX_EDIT2_CV_AMOUNT_PARAM].setValue(paramVal(fxParamId(s, FX_EDIT2_CV_AMOUNT)));
+		params[EDITOR_FX_EDIT3_PARAM].setValue(paramVal(fxParamId(s, FX_EDIT3)));
+		storeEditorSnapshot();
+	}
+
+	void storeEditorSnapshot() {
+		lastEditorVals[0] = paramVal(EDITOR_FX_TYPE_PARAM);
+		lastEditorVals[1] = paramVal(EDITOR_FX_MIX_PARAM);
+		lastEditorVals[2] = paramVal(EDITOR_FX_MIX_CV_MODE_PARAM);
+		lastEditorVals[3] = paramVal(EDITOR_FX_MIX_CV_AMOUNT_PARAM);
+		lastEditorVals[4] = paramVal(EDITOR_FX_EDIT1_PARAM);
+		lastEditorVals[5] = paramVal(EDITOR_FX_EDIT1_CV_MODE_PARAM);
+		lastEditorVals[6] = paramVal(EDITOR_FX_EDIT1_CV_AMOUNT_PARAM);
+		lastEditorVals[7] = paramVal(EDITOR_FX_EDIT2_PARAM);
+		lastEditorVals[8] = paramVal(EDITOR_FX_EDIT2_CV_MODE_PARAM);
+		lastEditorVals[9] = paramVal(EDITOR_FX_EDIT2_CV_AMOUNT_PARAM);
+		lastEditorVals[10] = paramVal(EDITOR_FX_EDIT3_PARAM);
+	}
+
+	bool editorChanged() {
+		return lastEditorVals[0] != paramVal(EDITOR_FX_TYPE_PARAM)
+			|| lastEditorVals[1] != paramVal(EDITOR_FX_MIX_PARAM)
+			|| lastEditorVals[2] != paramVal(EDITOR_FX_MIX_CV_MODE_PARAM)
+			|| lastEditorVals[3] != paramVal(EDITOR_FX_MIX_CV_AMOUNT_PARAM)
+			|| lastEditorVals[4] != paramVal(EDITOR_FX_EDIT1_PARAM)
+			|| lastEditorVals[5] != paramVal(EDITOR_FX_EDIT1_CV_MODE_PARAM)
+			|| lastEditorVals[6] != paramVal(EDITOR_FX_EDIT1_CV_AMOUNT_PARAM)
+			|| lastEditorVals[7] != paramVal(EDITOR_FX_EDIT2_PARAM)
+			|| lastEditorVals[8] != paramVal(EDITOR_FX_EDIT2_CV_MODE_PARAM)
+			|| lastEditorVals[9] != paramVal(EDITOR_FX_EDIT2_CV_AMOUNT_PARAM)
+			|| lastEditorVals[10] != paramVal(EDITOR_FX_EDIT3_PARAM);
+	}
+
+	void storeEditorToSlot(int s) {
+		s = fxClampi(s, 0, SLOTS - 1);
+		params[fxParamId(s, FX_TYPE)].setValue(paramVal(EDITOR_FX_TYPE_PARAM));
+		params[fxParamId(s, FX_MIX)].setValue(paramVal(EDITOR_FX_MIX_PARAM));
+		params[fxParamId(s, FX_MIX_CV_MODE)].setValue(paramVal(EDITOR_FX_MIX_CV_MODE_PARAM));
+		params[fxParamId(s, FX_MIX_CV_AMOUNT)].setValue(paramVal(EDITOR_FX_MIX_CV_AMOUNT_PARAM));
+		params[fxParamId(s, FX_EDIT1)].setValue(paramVal(EDITOR_FX_EDIT1_PARAM));
+		params[fxParamId(s, FX_EDIT1_CV_MODE)].setValue(paramVal(EDITOR_FX_EDIT1_CV_MODE_PARAM));
+		params[fxParamId(s, FX_EDIT1_CV_AMOUNT)].setValue(paramVal(EDITOR_FX_EDIT1_CV_AMOUNT_PARAM));
+		params[fxParamId(s, FX_EDIT2)].setValue(paramVal(EDITOR_FX_EDIT2_PARAM));
+		params[fxParamId(s, FX_EDIT2_CV_MODE)].setValue(paramVal(EDITOR_FX_EDIT2_CV_MODE_PARAM));
+		params[fxParamId(s, FX_EDIT2_CV_AMOUNT)].setValue(paramVal(EDITOR_FX_EDIT2_CV_AMOUNT_PARAM));
+		params[fxParamId(s, FX_EDIT3)].setValue(paramVal(EDITOR_FX_EDIT3_PARAM));
+		storeEditorSnapshot();
+	}
+
+	void syncEditor() {
+		int sel = selectedEffect();
+		if (lastSelectedEffect < 0) {
+			loadEditorFromSlot(sel);
+			lastSelectedEffect = sel;
+			return;
+		}
+		if (sel != lastSelectedEffect) {
+			// store current editor to previous slot, then load new
+			storeEditorToSlot(lastSelectedEffect);
+			loadEditorFromSlot(sel);
+			lastSelectedEffect = sel;
+			return;
+		}
+		if (editorChanged()) {
+			storeEditorToSlot(sel);
+		}
 	}
 
 	void resetSnapshotsLocked() {
@@ -350,6 +464,7 @@ struct EffectsMission : Module {
 
 	void process(const ProcessArgs& args) override {
 		std::lock_guard<std::recursive_mutex> lock(dataMutex);
+		syncEditor();
 		time += (double) args.sampleTime;
 		float smooth = fxClamp(args.sampleTime * 50.f, 0.f, 1.f);
 
@@ -479,6 +594,9 @@ struct EffectsMission : Module {
 		lastTempoDivision = -1;
 		resetSnapshotsLocked();
 		masterGainSmooth = masterGainTarget();
+		lastSelectedEffect = -1;
+		for (int i = 0; i < 11; i++) lastEditorVals[i] = NAN;
+		syncEditor();
 	}
 };
 
@@ -492,12 +610,12 @@ struct EffectsMissionWidget : ModuleWidget {
 		addChild(createWidget<ScrewSilver>(Vec(RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
 		addChild(createWidget<ScrewSilver>(Vec(box.size.x - 2 * RACK_GRID_WIDTH, RACK_GRID_HEIGHT - RACK_GRID_WIDTH)));
 
-		// Global input/routing
+		// 1) Global input/routing
 		addInput(createInputCentered<PJ301MPort>(Vec(50.f, 44.f), module, EffectsMission::INPUT_LEFT));
 		addInput(createInputCentered<PJ301MPort>(Vec(110.f, 44.f), module, EffectsMission::INPUT_RIGHT));
 		addParam(createParamCentered<RoundBlackSnapKnob>(Vec(190.f, 44.f), module, EffectsMission::ROUTING_PARAM));
 
-		// Tempo + master band (contiguous tab order)
+		// 2) Tempo + master band (contiguous tab order)
 		addParam(createParamCentered<RoundBlackSnapKnob>(Vec(40.f, 92.f), module, EffectsMission::BPM_PARAM));
 		addParam(createParamCentered<RoundBlackSnapKnob>(Vec(200.f, 92.f), module, EffectsMission::TEMPO_CLOCK_DIVISION_PARAM));
 		addInput(createInputCentered<PJ301MPort>(Vec(120.f, 92.f), module, EffectsMission::TEMPO_CLOCK_INPUT));
@@ -506,25 +624,34 @@ struct EffectsMissionWidget : ModuleWidget {
 		addParam(createParamCentered<CKSS>(Vec(440.f, 92.f), module, EffectsMission::MASTER_PROTECTION_PARAM));
 		addParam(createParamCentered<CKSS>(Vec(280.f, 132.f), module, EffectsMission::MASTER_BYPASS_PARAM));
 
+		// 3) Focused effect editor
+		addParam(createParamCentered<RoundBlackSnapKnob>(Vec(70.f, 170.f), module, EffectsMission::SELECTED_EFFECT_PARAM));
+		addParam(createParamCentered<RoundBlackSnapKnob>(Vec(190.f, 170.f), module, EffectsMission::EDITOR_FX_TYPE_PARAM));
+
+		addParam(createParamCentered<RoundBlackKnob>(Vec(70.f, 225.f), module, EffectsMission::EDITOR_FX_MIX_PARAM));
+		addParam(createParamCentered<CKSSThree>(Vec(190.f, 225.f), module, EffectsMission::EDITOR_FX_MIX_CV_MODE_PARAM));
+		addParam(createParamCentered<RoundBlackKnob>(Vec(300.f, 225.f), module, EffectsMission::EDITOR_FX_MIX_CV_AMOUNT_PARAM));
+
+		addParam(createParamCentered<RoundBlackKnob>(Vec(70.f, 285.f), module, EffectsMission::EDITOR_FX_EDIT1_PARAM));
+		addParam(createParamCentered<CKSSThree>(Vec(190.f, 285.f), module, EffectsMission::EDITOR_FX_EDIT1_CV_MODE_PARAM));
+		addParam(createParamCentered<RoundBlackKnob>(Vec(300.f, 285.f), module, EffectsMission::EDITOR_FX_EDIT1_CV_AMOUNT_PARAM));
+
+		addParam(createParamCentered<RoundBlackKnob>(Vec(70.f, 345.f), module, EffectsMission::EDITOR_FX_EDIT2_PARAM));
+		addParam(createParamCentered<CKSSThree>(Vec(190.f, 345.f), module, EffectsMission::EDITOR_FX_EDIT2_CV_MODE_PARAM));
+		addParam(createParamCentered<RoundBlackKnob>(Vec(300.f, 345.f), module, EffectsMission::EDITOR_FX_EDIT2_CV_AMOUNT_PARAM));
+
+		addParam(createParamCentered<RoundBlackKnob>(Vec(70.f, 400.f), module, EffectsMission::EDITOR_FX_EDIT3_PARAM));
+
+		// 4) Per-slot CV inputs (kept visible for patching)
 		for (int s = 0; s < EffectsMission::SLOTS; s++) {
-			float typeY = 136.f + s * 180.f;
-			addParam(createParamCentered<RoundBlackSnapKnob>(Vec(208.f, typeY), module, EffectsMission::fxParamId(s, EffectsMission::FX_TYPE)));
-			addInput(createInputCentered<PJ301MPort>(Vec(272.f, typeY), module, EffectsMission::fxInputId(s, EffectsMission::FX_TYPE_CV)));
-			addParam(createParamCentered<RoundBlackKnob>(Vec(70.f, typeY + 36.f), module, EffectsMission::fxParamId(s, EffectsMission::FX_MIX)));
-			addInput(createInputCentered<PJ301MPort>(Vec(170.f, typeY + 36.f), module, EffectsMission::fxInputId(s, EffectsMission::FX_MIX_CV)));
-			addParam(createParamCentered<CKSSThree>(Vec(270.f, typeY + 36.f), module, EffectsMission::fxParamId(s, EffectsMission::FX_MIX_CV_MODE)));
-			addParam(createParamCentered<RoundBlackKnob>(Vec(370.f, typeY + 36.f), module, EffectsMission::fxParamId(s, EffectsMission::FX_MIX_CV_AMOUNT)));
-			addParam(createParamCentered<RoundBlackKnob>(Vec(70.f, typeY + 72.f), module, EffectsMission::fxParamId(s, EffectsMission::FX_EDIT1)));
-			addInput(createInputCentered<PJ301MPort>(Vec(170.f, typeY + 72.f), module, EffectsMission::fxInputId(s, EffectsMission::FX_EDIT1_CV)));
-			addParam(createParamCentered<CKSSThree>(Vec(270.f, typeY + 72.f), module, EffectsMission::fxParamId(s, EffectsMission::FX_EDIT1_CV_MODE)));
-			addParam(createParamCentered<RoundBlackKnob>(Vec(370.f, typeY + 72.f), module, EffectsMission::fxParamId(s, EffectsMission::FX_EDIT1_CV_AMOUNT)));
-			addParam(createParamCentered<RoundBlackKnob>(Vec(70.f, typeY + 108.f), module, EffectsMission::fxParamId(s, EffectsMission::FX_EDIT2)));
-			addInput(createInputCentered<PJ301MPort>(Vec(170.f, typeY + 108.f), module, EffectsMission::fxInputId(s, EffectsMission::FX_EDIT2_CV)));
-			addParam(createParamCentered<CKSSThree>(Vec(270.f, typeY + 108.f), module, EffectsMission::fxParamId(s, EffectsMission::FX_EDIT2_CV_MODE)));
-			addParam(createParamCentered<RoundBlackKnob>(Vec(370.f, typeY + 108.f), module, EffectsMission::fxParamId(s, EffectsMission::FX_EDIT2_CV_AMOUNT)));
-			addParam(createParamCentered<RoundBlackKnob>(Vec(240.f, typeY + 144.f), module, EffectsMission::fxParamId(s, EffectsMission::FX_EDIT3)));
+			float y = 470.f + s * 60.f;
+			addInput(createInputCentered<PJ301MPort>(Vec(70.f, y), module, EffectsMission::fxInputId(s, EffectsMission::FX_TYPE_CV)));
+			addInput(createInputCentered<PJ301MPort>(Vec(150.f, y), module, EffectsMission::fxInputId(s, EffectsMission::FX_MIX_CV)));
+			addInput(createInputCentered<PJ301MPort>(Vec(230.f, y), module, EffectsMission::fxInputId(s, EffectsMission::FX_EDIT1_CV)));
+			addInput(createInputCentered<PJ301MPort>(Vec(310.f, y), module, EffectsMission::fxInputId(s, EffectsMission::FX_EDIT2_CV)));
 		}
 
+		// 5) Outputs
 		addOutput(createOutputCentered<PJ301MPort>(Vec(180.f, 676.f), module, EffectsMission::OUTPUT_LEFT));
 		addOutput(createOutputCentered<PJ301MPort>(Vec(300.f, 676.f), module, EffectsMission::OUTPUT_RIGHT));
 	}
